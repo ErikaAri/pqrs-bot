@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPQRS | Gestión Inteligente de PQRS por WhatsApp</title>
+    <meta name="description" content="El asistente de PQRS inteligente diseñado para bancos pequeños y cooperativas en LATAM. Automatiza más del 60% de consultas repetitivas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'nunito': ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0a1929',
+                        },
+                        'whatsapp': {
+                            DEFAULT: '#25D366',
+                            dark: '#128C7E',
+                            light: '#DCF8C6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+        }
+        .gradient-accent {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.02); }
+        }
+        .floating-btn {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .chat-bubble {
+            position: relative;
+        }
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 20px;
+            border-width: 8px 8px 0;
+            border-style: solid;
+            border-color: #e2e8f0 transparent transparent;
+        }
+        .chat-bubble-green::after {
+            border-color: #DCF8C6 transparent transparent;
+            right: 20px;
+            left: auto;
+        }
+    </style>
+</head>
+<body class="font-nunito text-navy-900 antialiased">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-xl gradient-accent flex items-center justify-center">
+                        <i class="fa-solid fa-comments text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-extrabold text-navy-900">Smart<span class="text-whatsapp">PQRS</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#problema" class="text-navy-700 hover:text-whatsapp font-semibold transition-colors">Problema</a>
+                    <a href="#solucion" class="text-navy-700 hover:text-whatsapp font-semibold transition-colors">Solución</a>
+                    <a href="#impacto" class="text-navy-700 hover:text-whatsapp font-semibold transition-colors">Impacto</a>
+                </div>
+                <a href="https://wa.me/573203407431" target="_blank" rel="noopener" class="gradient-accent text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:shadow-lg hover:shadow-whatsapp/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                    <i class="fa-brands fa-whatsapp mr-2"></i>Probar Demo
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="gradient-hero min-h-screen pt-24 md:pt-32 pb-16 relative overflow-hidden">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-whatsapp/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-navy-200/30 rounded-full blur-3xl"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div data-aos="fade-right" data-aos-duration="1000">
+                        <div class="inline-flex items-center bg-white/80 rounded-full px-4 py-2 mb-6 shadow-sm">
+                            <span class="w-2 h-2 bg-whatsapp rounded-full mr-2 animate-pulse"></span>
+                            <span class="text-sm font-semibold text-navy-700">Para instituciones financieras en LATAM</span>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-navy-950 leading-tight mb-6">
+                            Convierte el Caos de WhatsApp en 
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-whatsapp to-whatsapp-dark">Eficiencia Operativa</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-navy-600 mb-8 leading-relaxed max-w-xl">
+                            El asistente de PQRS inteligente diseñado para bancos pequeños y cooperativas en LATAM.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://wa.me/573203407431" target="_blank" rel="noopener" class="gradient-accent text-white px-8 py-4 rounded-2xl font-bold text-lg hover:shadow-xl hover:shadow-whatsapp/40 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center group">
+                                <i class="fa-brands fa-whatsapp text-2xl mr-3 group-hover:scale-110 transition-transform"></i>
+                                Probar Demo en Vivo
+                            </a>
+                            <a href="#solucion" class="bg-white text-navy-800 px-8 py-4 rounded-2xl font-bold text-lg border-2 border-navy-200 hover:border-whatsapp hover:text-whatsapp transition-all duration-300 flex items-center justify-center">
+                                <i class="fa-solid fa-play mr-3"></i>
+                                Ver Cómo Funciona
+                            </a>
+                        </div>
+                        <div class="mt-10 flex items-center space-x-6">
+                            <div class="flex -space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-navy-200 border-2 border-white flex items-center justify-center text-navy-600 text-xs font-bold">CF</div>
+                                <div class="w-10 h-10 rounded-full bg-navy-300 border-2 border-white flex items-center justify-center text-navy-700 text-xs font-bold">BA</div>
+                                <div class="w-10 h-10 rounded-full bg-navy-400 border-2 border-white flex items-center justify-center text-white text-xs font-bold">+5</div>
+                            </div>
+                            <p class="text-sm text-navy-600"><span class="font-bold text-navy-800">+10 cooperativas</span> ya confían en SmartPQRS</p>
+                        </div>
+                    </div>
+                    <div data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200" class="relative">
+                        <div class="bg-white rounded-3xl shadow-2xl shadow-navy-200/50 p-6 md:p-8 relative z-10">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 rounded-xl bg-whatsapp/10 flex items-center justify-center">
+                                        <i class="fa-brands fa-whatsapp text-whatsapp text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-navy-900">Canal WhatsApp</p>
+                                        <p class="text-sm text-navy-500">Cooperativa XYZ</p>
+                                    </div>
+                                </div>
+                                <span class="bg-whatsapp/10 text-whatsapp text-xs font-bold px-3 py-1 rounded-full">En vivo</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="chat-bubble bg-gray-100 rounded-2xl rounded-bl-none p-4 max-w-xs">
+                                    <p class="text-navy-700 text-sm">Hola, necesito información sobre el estado de mi crédito y hacer un reclamo por un cobro incorrecto.</p>
+                                    <p class="text-xs text-navy-400 mt-2">10:23 AM</p>
+                                </div>
+                                <div class="chat-bubble chat-bubble-green bg-whatsapp-light rounded-2xl rounded-br-none p-4 max-w-xs ml-auto">
+                                    <p class="text-navy-700 text-sm">¡Hola! 👋 He identificado tu solicitud:</p>
+                                    <div class="mt-2 space-y-1">
+                                        <div class="flex items-center text-xs">
+                                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                                            <span class="text-navy-600">Consulta: Estado de crédito</span>
+                                        </div>
+                                        <div class="flex items-center text-xs">
+                                            <span class="w-2 h-2 bg-orange-500 rounded-full mr-2"></span>
+                                            <span class="text-navy-600">Reclamo: Cobro incorrecto</span>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-navy-400 mt-2 text-right">10:23 AM ✓✓</p>
+                                </div>
+                                <div class="flex items-center justify-center py-2">
+                                    <div class="bg-navy-100 rounded-full px-4 py-2 flex items-center space-x-2">
+                                        <div class="flex space-x-1">
+                                            <span class="w-2 h-2 bg-whatsapp rounded-full animate-bounce"></span>
+                                            <span class="w-2 h-2 bg-whatsapp rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                                            <span class="w-2 h-2 bg-whatsapp rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                                        </div>
+                                        <span class="text-xs text-navy-500">IA clasificando automáticamente...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4 z-20" data-aos="fade-up" data-aos-delay="600">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-line text-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-extrabold text-navy-900">94%</p>
+                                    <p class="text-xs text-navy-500">Precisión IA</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 bg-white rounded-2xl shadow-xl p-4 z-20" data-aos="fade-down" data-aos-delay="800">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
+                                    <i class="fa-solid fa-clock text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-extrabold text-navy-900">&lt;3s</p>
+                                    <p class="text-xs text-navy-500">Respuesta</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="problema" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="inline-block bg-red-100 text-red-600 text-sm font-bold px-4 py-2 rounded-full mb-4">El Problema</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy-950 mb-6">
+                        ¿Tu canal de WhatsApp se volvió un <span class="text-red-500">cuello de botella</span>?
+                    </h2>
+                    <p class="text-lg text-navy-600">Miles de mensajes diarios. Cero trazabilidad. Riesgo operativo creciente.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="glass-card rounded-3xl p-8 border border-gray-100 shadow-lg shadow-gray-100/50 hover:shadow-xl hover:shadow-red-100/50 transition-all duration-500 group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-money-bill-trend-up text-red-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-3">Altos Costos Operativos</h3>
+                        <p class="text-navy-600 leading-relaxed">Asesores respondiendo preguntas repetitivas en lugar de cerrar ventas y atender casos críticos.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <div class="flex items-center text-red-500 text-sm font-semibold">
+                                <i class="fa-solid fa-arrow-trend-up mr-2"></i>
+                                +40% tiempo en tareas repetitivas
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-3xl p-8 border border-gray-100 shadow-lg shadow-gray-100/50 hover:shadow-xl hover:shadow-orange-100/50 transition-all duration-500 group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-shield-halved text-orange-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-3">Riesgo Regulatorio</h3>
+                        <p class="text-navy-600 leading-relaxed">Sin trazabilidad ni auditoría de quejas y reclamos. Multas potenciales de la Superintendencia.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <div class="flex items-center text-orange-500 text-sm font-semibold">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                                Incumplimiento normativo
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-3xl p-8 border border-gray-100 shadow-lg shadow-gray-100/50 hover:shadow-xl hover:shadow-yellow-100/50 transition-all duration-500 group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-face-frown text-yellow-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-3">Experiencia Inconsistente</h3>
+                        <p class="text-navy-600 leading-relaxed">Respuestas lentas, errores humanos y pérdida de confianza del asociado o cliente.</p>
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <div class="flex items-center text-yellow-600 text-sm font-semibold">
+                                <i class="fa-solid fa-clock mr-2"></i>
+                                Tiempos de espera +15 min
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucion" class="py-20 md:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-whatsapp/5 to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <div data-aos="fade-right">
+                        <span class="inline-block bg-whatsapp/10 text-whatsapp-dark text-sm font-bold px-4 py-2 rounded-full mb-4">La Solución</span>
+                        <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy-950 mb-6">
+                            No es un chatbot.<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-whatsapp to-whatsapp-dark">Es una capa operativa.</span>
+                        </h2>
+                        <p class="text-lg text-navy-600 mb-10">SmartPQRS se integra a tu WhatsApp Business actual y convierte cada conversación en un proceso auditable y eficiente.</p>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-whatsapp/10 flex items-center justify-center flex-shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-tags text-whatsapp group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 mb-1">Clasificación automática de PQRS</h4>
+                                    <p class="text-navy-600 text-sm">IA que identifica y categoriza peticiones, quejas, reclamos y sugerencias en tiempo real.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-whatsapp/10 flex items-center justify-center flex-shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-file-shield text-whatsapp group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 mb-1">Respuestas auditables</h4>
+                                    <p class="text-navy-600 text-sm">Cada interacción queda registrada con información interna verificable para cumplimiento normativo.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-whatsapp/10 flex items-center justify-center flex-shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-user-check text-whatsapp group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 mb-1">Escalamiento inteligente</h4>
+                                    <p class="text-navy-600 text-sm">Transferencia a humano con contexto completo cuando la situación lo requiere.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 group">
+                                <div class="w-12 h-12 rounded-xl bg-whatsapp/10 flex items-center justify-center flex-shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-all duration-300">
+                                    <i class="fa-solid fa-chart-pie text-whatsapp group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 mb-1">Dashboard gerencial</h4>
+                                    <p class="text-navy-600 text-sm">Métricas clave en tiempo real: volumen, tiempos de respuesta, prioridades y tendencias.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-left" data-aos-delay="200">
+                        <div class="bg-white rounded-3xl shadow-2xl shadow-navy-200/30 overflow-hidden">
+                            <div class="bg-navy-900 p-4 flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-lg gradient-accent flex items-center justify-center">
+                                        <i class="fa-solid fa-chart-line text-white text-sm"></i>
+                                    </div>
+                                    <span class="text-white font-bold text-sm">Dashboard SmartPQRS</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-3 gap-4 mb-6">
+                                    <div class="bg-gray-50 rounded-xl p-4 text-center">
+                                        <p class="text-2xl font-extrabold text-navy-900">1,248</p>
+                                        <p class="text-xs text-navy-500">Casos Hoy</p>
+                                    </div>
+                                    <div class="bg-green-50 rounded-xl p-4 text-center">
+                                        <p class="text-2xl font-extrabold text-whatsapp">89%</p>
+                                        <p class="text-xs text-navy-500">Automatizados</p>
+                                    </div>
+                                    <div class="bg-blue-50 rounded-xl p-4 text-center">
+                                        <p class="text-2xl font-extrabold text-blue-600">2.3m</p>
+                                        <p class="text-xs text-navy-500">Tiempo Resp.</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                                            <span class="text-sm text-navy-700">Consultas</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                                <div class="w-4/5 h-full bg-blue-500 rounded-full"></div>
+                                            </div>
+                                            <span class="text-sm font-bold text-navy-900">542</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
+                                            <span class="text-sm text-navy-700">Reclamos</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                                <div class="w-1/2 h-full bg-orange-500 rounded-full"></div>
+                                            </div>
+                                            <span class="text-sm font-bold text-navy-900">328</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="w-3 h-3 bg-purple-500 rounded-full"></span>
+                                            <span class="text-sm text-navy-700">Peticiones</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                                <div class="w-2/5 h-full bg-purple-500 rounded-full"></div>
+                                            </div>
+                                            <span class="text-sm font-bold text-navy-900">256</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="w-3 h-3 bg-whatsapp rounded-full"></span>
+                                            <span class="text-sm text-navy-700">Sugerencias</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                                <div class="w-1/4 h-full bg-whatsapp rounded-full"></div>
+                                            </div>
+                                            <span class="text-sm font-bold text-navy-900">122</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" class="py-20 md:py-28 bg-navy-950 relative overflow-hidden">
+            <div class="absolute inset-0">
+                <div class="absolute top-0 left-1/4 w-96 h-96 bg-whatsapp/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-4xl mx-auto" data-aos="fade-up">
+                    <span class="inline-block bg-whatsapp/20 text-whatsapp text-sm font-bold px-4 py-2 rounded-full mb-6">Impacto Real</span>
+                    <div class="mb-8">
+                        <span class="text-6xl md:text-8xl lg:text-9xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-whatsapp via-whatsapp-light to-whatsapp">60%+</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-6">
+                        de las consultas repetitivas automatizadas<br>
+                        <span class="text-navy-300">desde el primer mes</span>
+                    </h2>
+                    <p class="text-lg text-navy-300 mb-12 max-w-2xl mx-auto">
+                        De conversaciones caóticas a procesos claros en minutos. Sin cambiar tu número de WhatsApp, sin capacitaciones extensas.
+                    </p>
+                    <div class="grid sm:grid-cols-3 gap-6 mb-12">
+                        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-14 h-14 rounded-xl bg-whatsapp/20 flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-bolt text-whatsapp text-2xl"></i>
+                            </div>
+                            <p class="text-3xl font-extrabold text-white mb-2">3x</p>
+                            <p class="text-navy-300 text-sm">Más rápido en primera respuesta</p>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-14 h-14 rounded-xl bg-blue-500/20 flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-shield-check text-blue-400 text-2xl"></i>
+                            </div>
+                            <p class="text-3xl font-extrabold text-white mb-2">100%</p>
+                            <p class="text-navy-300 text-sm">Trazabilidad y cumplimiento</p>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10" data-aos="fade-up" data-aos-delay="300">
+                            <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-users text-purple-400 text-2xl"></i>
+                            </div>
+                            <p class="text-3xl font-extrabold text-white mb-2">-35%</p>
+                            <p class="text-navy-300 text-sm">Carga operativa del equipo</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/573203407431" target="_blank" rel="noopener" class="inline-flex items-center justify-center gradient-accent text-white px-10 py-5 rounded-2xl font-bold text-lg hover:shadow-xl hover:shadow-whatsapp/40 transition-all duration-300 transform hover:-translate-y-1 group">
+                        <i class="fa-brands fa-whatsapp text-2xl mr-3 group-hover:scale-110 transition-transform"></i>
+                        Agenda tu Demo Personalizada
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 bg-gradient-to-b from-white to-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 rounded-3xl p-8 md:p-12 lg:p-16 relative overflow-hidden" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-whatsapp/20 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white mb-4">
+                                ¿Listo para transformar tu operación?
+                            </h3>
+                            <p class="text-navy-300 text-lg max-w-xl">
+                                Descubre en 15 minutos cómo SmartPQRS puede reducir tu carga operativa y mejorar la experiencia de tus asociados.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/573203407431" target="_blank" rel="noopener" class="flex-shrink-0 gradient-accent text-white px-10 py-5 rounded-2xl font-bold text-lg hover:shadow-xl hover:shadow-whatsapp/40 transition-all duration-300 transform hover:-translate-y-1 flex items-center group floating-btn">
+                            <i class="fa-brands fa-whatsapp text-2xl mr-3 group-hover:scale-110 transition-transform"></i>
+                            Probar Demo Gratis
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-navy-950 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 pb-12 border-b border-navy-800">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-xl gradient-accent flex items-center justify-center">
+                            <i class="fa-solid fa-comments text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Smart<span class="text-whatsapp">PQRS</span></span>
+                    </div>
+                    <p class="text-navy-400 max-w-sm mb-6">
+                        El asistente de PQRS inteligente diseñado para instituciones financieras en LATAM.
+                    </p>
+                    <p class="text-sm text-navy-500">
+                        <i class="fa-solid fa-microchip mr-2 text-whatsapp"></i>Potenciado por IA
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Producto</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#problema" class="text-navy-400 hover:text-whatsapp transition-colors">Problema</a></li>
+                        <li><a href="#solucion" class="text-navy-400 hover:text-whatsapp transition-colors">Solución</a></li>
+                        <li><a href="#impacto" class="text-navy-400 hover:text-whatsapp transition-colors">Impacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="https://wa.me/573203407431" target="_blank" rel="noopener" class="text-navy-400 hover:text-whatsapp transition-colors flex items-center">
+                                <i class="fa-brands fa-whatsapp mr-2"></i>Demo en Vivo
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:contacto@smartpqrs.com" class="text-navy-400 hover:text-whatsapp transition-colors flex items-center">
+                                <i class="fa-solid fa-envelope mr-2"></i>Contacto
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-navy-500 text-sm">© 2025 SmartPQRS. Todos los derechos reservados.</p>
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-navy-800 flex items-center justify-center text-navy-400 hover:bg-whatsapp hover:text-white transition-all">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-navy-800 flex items-center justify-center text-navy-400 hover:bg-whatsapp hover:text-white transition-all">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/573203407431" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 w-16 h-16 gradient-accent rounded-full flex items-center justify-center shadow-lg shadow-whatsapp/40 hover:shadow-xl hover:shadow-whatsapp/50 transition-all duration-300 transform hover:scale-110 floating-btn group">
+        <i class="fa-brands fa-whatsapp text-white text-3xl group-hover:scale-110 transition-transform"></i>
+        <span class="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">1</span>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const navbar = document.querySelector('nav');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
+

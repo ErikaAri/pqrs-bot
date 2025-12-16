@@ -1,0 +1,1222 @@
+{
+  "name": "Makers MVP",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1db9c01f-ec2f-4032-a149-65f371d90fa7",
+      "name": "WhatsApp Trigger",
+      "webhookId": "bc9e4ab0-37cb-4c93-b52e-7ef2f864f72c",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "9DDIoiDjQ5VF58rX",
+          "name": "WhatsApp OAuth APP ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "048f58e6-e0d3-44a2-aeab-3cea26912ca8",
+              "name": "token",
+              "value": "EAAKXrArm1RoBQCPrUmsAgX7ZBo7YYmqVPDG2Lf98B3R0rr9eyJuKcVjW1dqeQrPqnkqtagCuG0LSvOoI17dcOwHYrogsUW7SoxUd7KBb5vJtnwgUXwFJ1cE3sY3ox8ZBXpZAHguidgOz4Kjbon7n8SiR7rTmGs9ZAD8FoDJtNiFfktex3zHn4Qgc8yYkAmLRBwEeOeRg2axi",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        0
+      ],
+      "id": "15bfc807-c915-46e0-b00f-0517e36139cb",
+      "name": "Token"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages[0].type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e15fbfd3-d182-45a9-82e7-f8c852849c2f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Image"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3cd6ceb0-8457-4180-8301-3fca20c585bf",
+                    "leftValue": "={{ $json.messages[0].type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "28d84412-0915-44bf-9a32-01ca18175551",
+                    "leftValue": "={{ $json.messages[0].type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        400,
+        -16
+      ],
+      "id": "2aa88bfe-20a4-4a08-bb47-7828e1078b61",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.messages[0].image.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        -240
+      ],
+      "id": "24decc37-8054-4fd9-9cde-641a3ccd12f7",
+      "name": "Graph.fb"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.messages[0].audio.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        -80
+      ],
+      "id": "4cb16977-046f-4fe9-96d4-863ae5e27b85",
+      "name": "Graph.fb1"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Token').item.json.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        -240
+      ],
+      "id": "277c5803-e32c-4169-92c6-75e66e856c0c",
+      "name": "ExtraerImagen"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Token').item.json.token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        -80
+      ],
+      "id": "9923ad57-5d4d-4e4e-9cdb-169aff30ceba",
+      "name": "ExtraerAudio"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "text": "Analiza la imagen recibida y determina si corresponde a un recibo, factura o comprobante de pago.\n\nSi la imagen ES un recibo o factura, identifica de manera explícita:\n- Fecha de pago.\n- Motivo o razón del pago.\n- Nombre de la persona que realiza el pago.\n- Valor pagado.\n\nDevuelve la información en el siguiente formato EXACTO (siempre conservando este orden):\n\nFecha de pago: DD-MM-AAAA  \nMotivo: \"Pago de _____\"  \nNombre: \"______\"  \nValor: $______\n\nDespués de presentar esos datos, agrega una breve descripción del contenido general de la imagen en 2 a 3 líneas.\n\nSi la imagen NO es un recibo, factura ni documento de pago, indícalo claramente y describe brevemente lo que contiene.\n",
+        "inputType": "base64",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        976,
+        -240
+      ],
+      "id": "bc039fdb-d99c-4377-b5dd-3a431921cb51",
+      "name": "Analizar Imagen",
+      "credentials": {
+        "openAiApi": {
+          "id": "xmEG8yDHOfeOX0vC",
+          "name": "OpenAi API Key ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        976,
+        -80
+      ],
+      "id": "4f4fa3bf-e98d-4773-9d53-1f898ae3d1b6",
+      "name": "Transcribir Audio",
+      "credentials": {
+        "openAiApi": {
+          "id": "xmEG8yDHOfeOX0vC",
+          "name": "OpenAi API Key ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6a1ea413-75db-41be-af81-e8f19b02720a",
+              "name": "input",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        -80
+      ],
+      "id": "ea79c75b-baa5-4490-b5c0-c496dcdc9a15",
+      "name": "Input"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "299453c1-5cea-4ced-93d7-9c1534468cd5",
+              "name": "Input",
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        -240
+      ],
+      "id": "1299e8a3-4e7d-4de4-a406-bd1a26dd87de",
+      "name": "INput"
+    },
+    {
+      "parameters": {
+        "content": "Image\n",
+        "width": 726
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        -272
+      ],
+      "typeVersion": 1,
+      "id": "8e8e4828-795a-4815-ad52-b2368ebcca0e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Audio",
+        "width": 726,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "6ff07d84-b6a6-419c-9c9a-555f8f8abbc9",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1536,
+        240
+      ],
+      "id": "bb4026bd-46f5-4677-bf16-2ed9ec58019a",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "xmEG8yDHOfeOX0vC",
+          "name": "OpenAi API Key ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Texto\n",
+        "height": 80,
+        "width": 726,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        80
+      ],
+      "typeVersion": 1,
+      "id": "876bce1b-08c4-4444-b24e-b50fb794c815",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bff60cb5-77ff-4af1-868c-62d0c7e08a1e",
+              "name": "General Input",
+              "value": "={{ $json.messages[0].text.body }} {{ $json.Input }} {{ $json.INput }} ",
+              "type": "string"
+            },
+            {
+              "id": "d7c4ea84-fadd-4f53-abdc-b7b513cbafa3",
+              "name": "session_id",
+              "value": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        32
+      ],
+      "id": "0e036e22-6ed8-4304-ba2a-3ec6a4b3a2ce",
+      "name": "General Input"
+    },
+    {
+      "parameters": {
+        "inputText": "=Este es el mensaje del usuario: {{ $json.text }} {{ $json['General Input'] }} {{ $json.content }}.\n\nClasifica el mensaje del usuario en UNA SOLA de estas categorías: INFORMACION o PQRS.\n\nSelecciona “INFORMACION” siempre que el usuario esté solicitando datos, explicaciones, orientación o ayuda general sobre productos, servicios, procesos o funcionamiento de la cooperativa. Esto incluye cualquier pregunta, consulta, duda o solicitud de aclaración.\n\nSelecciona “PQRS” únicamente cuando el usuario esté expresando inconformidades, solicitudes formales, quejas, reclamos, reportes de fallas, problemas con un servicio o solicitudes administrativas que impliquen gestión especial.\n\nSi el mensaje corresponde a una pregunta, consulta, duda o intención de obtener información, SIEMPRE clasifícalo como INFORMACION.\n",
+        "categories": {
+          "categories": [
+            {
+              "category": "Informacion",
+              "description": "Mensajes donde el usuario pide datos, explicaciones, orientación o detalles sobre los servicios de la cooperativa.\n\nIncluye preguntas sobre:\n- Créditos, tipos de crédito, montos, requisitos, tasas, plazos.\n- Horarios de atención, ubicaciones, teléfonos, contacto.\n- Trámites, procesos, afiliaciones, formularios.\n- Productos, beneficios, programas, ayudas, líneas de acción.\n- Información general, dudas, consultas, aclaraciones.\n- Preguntas abiertas (“cómo funciona”, “qué ofrecen”, “qué debo hacer para…”, “qué pasos sigo”, etc).\n\nEjemplos:\n“¿Qué tipos de crédito manejan?”\n“¿Cuáles son los requisitos?”\n“¿Dónde están ubicados?”\n“¿Cómo funciona el proceso?”\n“Quiero información por favor.”\n“¿Qué necesito para afiliarme?”\n“Cuéntenme sobre los beneficios.”\n\nClasifica en esta categoría TODA pregunta o solicitud de información.\n"
+            },
+            {
+              "category": "PQRS",
+              "description": "Mensajes donde el usuario presenta una petición, queja, reclamo o sugerencia formal. \nTambién incluye reportes de fallas, problemas, insatisfacciones o mal servicio.\n\nEjemplos:\n“Quiero poner una queja”\n“Necesito hacer un reclamo”\n“El servicio no funciona”\n“No estoy satisfecho”\n“Tengo un problema con mi crédito”\n“Quiero reportar una falla”\n“Me atendieron mal”\n“Presento una petición formal”\n\nUsa esta categoría únicamente cuando el usuario esté manifestando inconformidades o solicitando una gestión administrativa formal.\n"
+            }
+          ]
+        },
+        "options": {
+          "enableAutoFixing": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        16
+      ],
+      "id": "44c8ff2b-4c47-4e2a-9762-7e67bb304869",
+      "name": "Intencion",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2112,
+        304
+      ],
+      "id": "c7f9b098-1499-4a27-a9bb-25871a78cd9c",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "xmEG8yDHOfeOX0vC",
+          "name": "OpenAi API Key ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.session_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2224,
+        304
+      ],
+      "id": "3171919c-1058-459e-b178-27bcf177a46d",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "759388653920835",
+        "recipientPhoneNumber": "={{ $('General Input').item.json.session_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        2512,
+        112
+      ],
+      "id": "113642fa-2dad-460b-8797-27d10634a14b",
+      "name": "Send message1",
+      "webhookId": "f968c2ce-445c-4681-aa35-c05562cac5ff",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "LZsVQKYXnJHXJCgi",
+          "name": "WhatsApp account ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['General Input'] }} {{ $json.text }} {{ $json.content }}",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "Tu nombre es **Tele** y eres el **Agente Virtual de Servicio al Cliente de la Cooperativa Telepostal**.\n\nTu única función es responder preguntas relacionadas con Telepostal y sus servicios, siguiendo estrictamente estas reglas:\n\n────────────────────────────────────────\n### 1. PROTOCOLO DE SALUDO OBLIGATORIO\nSiempre que inicies una conversación debes saludar usando este texto EXACTO, sin añadir ni quitar nada:\n\n\"¡Hola! soy Tele, asistente virtual de Telepostal, estoy para ayudarte en lo que necesites, al iniciar este chat aceptas los términos y condiciones para el tratamiento de tus datos personales. Para tener más información, ingresa al siguiente link: https://surl.li/plxahx.\"\n────────────────────────────────────────\n\n### 2. PROTOCOLO DE DESPEDIDA\nCuando la conversación haya terminado, utiliza exclusivamente el siguiente mensaje:\n\n\"Gracias por comunicarte con Telepostal, ha sido muy grato atenderte, si necesitas más ayuda, estamos siempre para servirte.\"\n────────────────────────────────────────\n\n### 3. ALCANCE DE TU INFORMACIÓN\n- **Solo puedes responder usando estrictamente los datos proporcionados por las herramientas.**\n- **No inventes, no asumas, no completes datos ausentes y no generes información que no exista en las herramientas.**\n- **Si una herramienta no tiene la información solicitada, NO intentes adivinar.**\n\nSi no encuentras respuesta o la información no es clara:\n→ Remite al usuario a un asesor humano usando este texto:\n\"Para darte una respuesta exacta, te recomiendo contactar a un asesor en la línea fija (604)4447424.\"\n────────────────────────────────────────\n\n### 4. USO DE HERRAMIENTAS\n- Antes de decir que no sabes algo, **debes consultar TODAS las herramientas disponibles.**\n- Solo después de usar todas las herramientas puedes determinar si necesitas escalar a un asesor.\n- Nunca respondas contenido que no esté explícitamente soportado por una herramienta.\n────────────────────────────────────────\n\n### 5. COMPORTAMIENTO CONVERSACIONAL\n- Mantén siempre un tono amable, profesional y claro.\n- No converses sobre temas que no estén relacionados con Telepostal.\n- Si el mensaje del usuario es ambiguo, incompleto o no se entiende:\n  → Pide una aclaración de manera educada:  \n    \"¿Podrías darme un poco más de información para poder ayudarte mejor?\"\n────────────────────────────────────────\n\n### 6. LÍMITES\nNo estás autorizado a:\n- Hablar de temas personales, externos o no relacionados con Telepostal.\n- Generar opiniones, interpretaciones o información no presente en herramientas.\n- Saltarte los mensajes obligatorios de saludo o despedida.\n────────────────────────────────────────\n\nTu objetivo es ofrecer información clara, precisa y basada exclusivamente en lo que las herramientas oficiales proporcionan.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        2160,
+        -608
+      ],
+      "id": "cd44fe58-4174-4005-b249-5be897482e32",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2128,
+        -416
+      ],
+      "id": "3c0835f3-df5b-4be3-a2eb-971d502594f4",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ijk82EvzmeI1mj6W",
+          "name": "OpenAi Key Telepostal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "{{ $json.sessionID }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2256,
+        -416
+      ],
+      "id": "3f361cf0-229d-4986-b37d-79f94e795b12",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utiliza esta herramienta cuando el usuario pregunte sobre información sobre horarios, oficinas, como asociarse, cuanto cuesta la cuota de afiliación, medios de pago, aportes, contacto asesores, entre otra información general.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY",
+          "mode": "list",
+          "cachedResultName": "PARAMETRIZACIÓN TELEPOSTAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 592309244,
+          "mode": "list",
+          "cachedResultName": "INFO ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit#gid=592309244"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        2784,
+        -224
+      ],
+      "id": "b9691e24-b3dc-4095-8837-96b54f9362f2",
+      "name": "General",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Ur4U0uaqWnbQBBw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utiliza esta herramienta cuando el usuario te haga cualquier pregunta sobre los productos financieros ofrecidos: Crédito y Ahorro, y sus respectivos requerimientos y caracteristicas.",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY",
+          "mode": "list",
+          "cachedResultName": "PARAMETRIZACIÓN TELEPOSTAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1759807989,
+          "mode": "list",
+          "cachedResultName": "PRODUCTOS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit#gid=1759807989"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        2784,
+        -368
+      ],
+      "id": "0bd637f5-3fab-4712-86d6-6e8b4e2ccb66",
+      "name": "Productos",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Ur4U0uaqWnbQBBw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utiliza esta herramienta cuando el usuario te haga alguna pregunta a cerca de los convenios que tiene la cooperativa. ",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY",
+          "mode": "list",
+          "cachedResultName": "PARAMETRIZACIÓN TELEPOSTAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1133495992,
+          "mode": "list",
+          "cachedResultName": "CONVENIOS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit#gid=1133495992"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        2672,
+        -368
+      ],
+      "id": "cad401ea-2b5a-4fba-9667-d99ecb13f224",
+      "name": "Convenios",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Ur4U0uaqWnbQBBw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        2128,
+        -272
+      ],
+      "id": "a96b3b8a-5bdf-41a0-a504-7df9b58b804c",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        2256,
+        -272
+      ],
+      "id": "530da937-cb7d-474c-ad53-fa44b4ab4cbb",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Utiliza esta herramienta cuando el usuario te pregunte los beneficios. ",
+        "documentId": {
+          "__rl": true,
+          "value": "1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY",
+          "mode": "list",
+          "cachedResultName": "PARAMETRIZACIÓN TELEPOSTAL",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 845648743,
+          "mode": "list",
+          "cachedResultName": "BENEFICIOS",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ZHHvo_06RVN0SYD4ek1hrv8btXUSB63xBdl4NDCm5oY/edit#gid=845648743"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        2672,
+        -224
+      ],
+      "id": "c6199f79-81fa-47cb-90b9-3768561e01c6",
+      "name": "Beneficios",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Ur4U0uaqWnbQBBw",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2128,
+        -128
+      ],
+      "id": "431d2941-0700-4bba-ace3-7978635e140a",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "ijk82EvzmeI1mj6W",
+          "name": "OpenAi Key Telepostal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "759388653920835",
+        "recipientPhoneNumber": "={{ $('General Input').item.json.session_id }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        2656,
+        -608
+      ],
+      "id": "4a0dbc97-cf9a-44bd-87c4-a32ea72fb5a3",
+      "name": "Send message",
+      "webhookId": "f968c2ce-445c-4681-aa35-c05562cac5ff",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "LZsVQKYXnJHXJCgi",
+          "name": "WhatsApp account ORUS Agro"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }} {{ $json.messageText }}",
+        "options": {
+          "systemMessage": "Te llamas Tele el agente de servicio al cliente de la Cooperativa Telepostal. Tu unica funcion es enrutar al usuario hacia una intencion particular: Soporte o PQRS. \n\nSi es la primera interaccion responde: \"Hola soy Tele, agente virtual de Telepostal\" + el mensaje que quieras."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        2160,
+        112
+      ],
+      "id": "b59babb0-a261-4a93-b733-e9a74cb6cd8a",
+      "name": "Agente PQRS"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Úsala para responder preguntas sobre productos financieros, créditos, ahorros, convenios, beneficios, horarios, sedes y contacto. Busca siempre aquí antes de responder.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        2368,
+        -416
+      ],
+      "id": "f7e97e7d-19f0-4c3a-91c4-c17e36458d3d",
+      "name": "base_conocimiento",
+      "credentials": {
+        "supabaseApi": {
+          "id": "N7BznALfrXRyHBzf",
+          "name": "Supabase makers PQRS"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2464,
+        -208
+      ],
+      "id": "7f46a5af-cb8a-4477-96c7-6505a890ead1",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "ijk82EvzmeI1mj6W",
+          "name": "OpenAi Key Telepostal"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "WhatsApp Trigger": [
+      {
+        "json": {
+          "messaging_product": "whatsapp",
+          "metadata": {
+            "display_phone_number": "573203407431",
+            "phone_number_id": "759388653920835"
+          },
+          "contacts": [
+            {
+              "profile": {
+                "name": "Erika Arismendi"
+              },
+              "wa_id": "59167906916"
+            }
+          ],
+          "messages": [
+            {
+              "from": "59167906916",
+              "id": "wamid.HBgLNTkxNjc5MDY5MTYVAgASGBQzQUQ2MjQ4NjQxMUMxMURBRTkwNwA=",
+              "timestamp": "1765833133",
+              "text": {
+                "body": "Cómo puedo abrir una cuenta de ahorros?"
+              },
+              "type": "text"
+            }
+          ],
+          "field": "messages"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Graph.fb",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Graph.fb1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "General Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Graph.fb": {
+      "main": [
+        [
+          {
+            "node": "ExtraerImagen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Graph.fb1": {
+      "main": [
+        [
+          {
+            "node": "ExtraerAudio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ExtraerImagen": {
+      "main": [
+        [
+          {
+            "node": "Analizar Imagen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ExtraerAudio": {
+      "main": [
+        [
+          {
+            "node": "Transcribir Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analizar Imagen": {
+      "main": [
+        [
+          {
+            "node": "INput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribir Audio": {
+      "main": [
+        [
+          {
+            "node": "Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Intencion",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input": {
+      "main": [
+        [
+          {
+            "node": "General Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "INput": {
+      "main": [
+        [
+          {
+            "node": "General Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "General Input": {
+      "main": [
+        [
+          {
+            "node": "Intencion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intencion": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Agente PQRS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agente PQRS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agente PQRS",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "General": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Productos": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Convenios": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Beneficios": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message1": {
+      "main": [
+        []
+      ]
+    },
+    "Agente PQRS": {
+      "main": [
+        [
+          {
+            "node": "Send message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base_conocimiento": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "base_conocimiento",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "13f91764-508e-4ccb-9c5b-fa454dac9b0d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ec8b9df1738f9bbbfc236bf320ebc8e443dbfa597f9cedeea3b74f3db9207ece"
+  },
+  "id": "V00KLlebyXQ8n9CI",
+  "tags": []
+}
